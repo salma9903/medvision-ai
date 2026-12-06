@@ -1,0 +1,33 @@
+{
+  "counts": [
+    {
+      "split": "train",
+      "Normal": 1214,
+      "Pneumonia": 3494,
+      "Total": 4708,
+      "% Pneumonia": 74.2
+    },
+    {
+      "split": "val",
+      "Normal": 135,
+      "Pneumonia": 389,
+      "Total": 524,
+      "% Pneumonia": 74.2
+    },
+    {
+      "split": "test",
+      "Normal": 234,
+      "Pneumonia": 390,
+      "Total": 624,
+      "% Pneumonia": 62.5
+    }
+  ],
+  "pneumonia_normal_ratio_train": 2.8780889621087313,
+  "mean_diff_center": 16.893834239269573,
+  "mean_diff_outside": 15.258744214609068,
+  "cross_split_duplicates": {
+    "train-val": 8,
+    "train-test": 0,
+    "val-test": 0
+  }
+}
