@@ -11,9 +11,9 @@ def build_augmenter() -> tf.keras.Sequential:
     L = tf.keras.layers
     return tf.keras.Sequential(
         [
-            L.RandomRotation(C.AUG_ROTATION_DEG / 360.0, fill_mode="constant", seed=C.SEED),
-            L.RandomZoom(C.AUG_ZOOM, fill_mode="constant", seed=C.SEED),
-            L.RandomTranslation(C.AUG_TRANSLATION, C.AUG_TRANSLATION, fill_mode="constant", seed=C.SEED),
+            L.RandomRotation(C.AUG_ROTATION_DEG / 360.0, fill_mode="nearest", seed=C.SEED),
+            L.RandomZoom(C.AUG_ZOOM, fill_mode="nearest", seed=C.SEED),
+            L.RandomTranslation(C.AUG_TRANSLATION, C.AUG_TRANSLATION, fill_mode="nearest", seed=C.SEED),
             L.RandomContrast(C.AUG_CONTRAST, seed=C.SEED),
             L.RandomBrightness(C.AUG_BRIGHTNESS, value_range=(0, 255), seed=C.SEED),
         ],
