@@ -1,0 +1,10 @@
+.git
+.github
+data/
+notebooks/
+tests/
+**/__pycache__
+**/.ipynb_checkpoints
+*.pyc
+.venv
+.env

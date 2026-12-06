@@ -1,0 +1,10 @@
+# Dépendances minimales pour l'image Docker (API + Streamlit)
+tensorflow>=2.16,<3
+numpy
+matplotlib
+pillow
+fastapi
+uvicorn[standard]
+python-multipart
+requests
+streamlit>=1.50

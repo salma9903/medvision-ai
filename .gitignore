@@ -1,0 +1,29 @@
+# Données (téléchargées par le notebook 01 — ne jamais les pousser sur GitHub)
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# Checkpoints intermédiaires (le modèle final models/medvision.keras EST versionné)
+models/checkpoints/
+models/*_best.keras
+
+# Images de test exportées par le notebook 04
+reports/sample_images/
+
+# Python / Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Environnements et secrets
+.venv/
+venv/
+.env
+
+# Éditeurs / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
