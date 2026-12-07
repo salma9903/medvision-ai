@@ -1,4 +1,5 @@
 # 🫁 MedVision AI
+![tests](https://github.com/salma9903/medvision-ai/actions/workflows/tests.yml/badge.svg)
 
 **Classification de radiographies thoraciques (Normal / Pneumonia) avec deep learning, calibrage et Grad-CAM**
 
