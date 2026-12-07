@@ -75,21 +75,42 @@ pytest -q
 
 ## Résultats (jeu de test)
 
-*À compléter après le notebook 03 (voir `models/metrics.json`).*
+Jeu de test : **621 images** (234 Normal, 387 Pneumonia), après suppression des doublons. Le test n'a servi qu'une seule fois, après toutes les décisions prises sur la validation.
 
 | Modèle | Sensibilité | Spécificité | F1 | AUC-ROC |
 |---|---|---|---|---|
-| Baseline CNN | | | | |
-| MobileNetV2 (gelé) | | | | |
-| MobileNetV2 (fine-tuné) | | | | |
-| **Modèle final (seuil calibré)** | | | | |
+| Baseline CNN (seuil 0,5) | 0,933 | 0,863 | 0,926 | 0,965 |
+| MobileNetV2 gelé (seuil 0,5) | 0,979 | 0,739 | 0,917 | 0,965 |
+| MobileNetV2 fine-tuné (seuil 0,5) | 0,987 | 0,778 | 0,931 | 0,979 |
+| **Modèle final (seuil 0,822)** | **0,972** | **0,893** | **0,954** | **0,979** |
+
+- **Seuil** choisi sur la validation pour garantir une sensibilité ≥ 95 % : 11 faux négatifs et 25 faux positifs sur le test.
+- **Zone « Incertain »** : 4,3 % des images du test ; accuracy de 94,9 % sur les images où le modèle tranche.
+- **Référence** : le benchmark MedMNIST v2 rapporte une AUC de 0,956 (ResNet-18) et de 0,962 (ResNet-50) en 224×224.
+
+### Qualité des données
+- 26 images retirées du train : 16 doublons internes et 10 copies d'images présentes aussi en validation (**fuite de données corrigée**).
+- 3 doublons retirés du test.
+
+### Performance du serving (CPU, 1 image)
+
+| Étape | Latence |
+|---|---|
+| Version initiale (mode eager) | 2 992 ms |
+| Compilation avec `tf.function` | 1 392 ms |
+| **+ oneDNN désactivé** | **25 ms** (29 ms avec Grad-CAM) |
+| TFLite quantifié (2,5 Mo au lieu de 21,7 Mo) | 54 ms |
+
+Diagnostic détaillé dans le notebook 04 et dans `bench_onednn.py`.
 
 ## Limites
 
-- Radiographies **pédiatriques** (1 à 5 ans) d'**un seul centre** : aucune validation externe, pas de généralisation aux adultes
-- Grad-CAM est une visualisation, pas une explication causale
-- La validation des entrées est heuristique
-- Voir [`MODEL_CARD.md`](MODEL_CARD.md) (généré par le notebook 03)
+- Radiographies **pédiatriques** (1 à 5 ans) d'**un seul centre** : aucune validation externe, pas de généralisation aux adultes. Sur des radiographies d'adultes, le modèle peut rester très confiant (99,8 % observé) en s'appuyant sur un marqueur hors des poumons.
+- La validation (même source que le train) est plus optimiste que le test : AUC de 0,996 contre 0,979.
+- Les probabilités sont moins bien calibrées sur le test (ECE de 0,080) que sur la validation (0,019).
+- Grad-CAM est une visualisation, pas une explication causale ; environ 7 % des images ont la majorité de l'activation hors de la zone centrale.
+- La validation des entrées est heuristique.
+- Voir [`MODEL_CARD.md`](MODEL_CARD.md).
 
 ## Données
 
