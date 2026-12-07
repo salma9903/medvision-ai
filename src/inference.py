@@ -47,7 +47,7 @@ def load_image(data: bytes) -> np.ndarray:
 class MedVisionPredictor:
     def __init__(self, model_path=C.MODEL_PATH, decision_config_path=C.DECISION_CONFIG_PATH):
         import tensorflow as tf
-        from .gradcam import make_gradcam_model
+        from .gradcam import build_fast_gradcam, make_gradcam_model
 
         self.model = tf.keras.models.load_model(str(model_path), compile=False)
         with open(decision_config_path, encoding="utf-8") as f:
@@ -57,22 +57,34 @@ class MedVisionPredictor:
         self.margin = float(self.cfg["uncertainty_margin"])
         self.grad_model = make_gradcam_model(self.model, self.cfg["gradcam_layer"])
 
+        # Compilation (tf.function) : le graphe est construit une seule fois, puis réutilisé.
+        # En mode "eager", chaque appel repasse par Python couche par couche -> plusieurs secondes.
+        spec = tf.TensorSpec([None, C.IMG_SIZE, C.IMG_SIZE, 3], tf.float32)
+        self._forward = tf.function(lambda x: self.model(x, training=False), input_signature=[spec])
+        self._gradcam = build_fast_gradcam(self.grad_model)
+
+        # Warm-up : la première exécution compile le graphe ; on la fait au démarrage,
+        # pas pendant la première requête d'un utilisateur.
+        dummy = np.zeros((1, C.IMG_SIZE, C.IMG_SIZE, 3), dtype=np.float32)
+        self._forward(dummy)
+        self._gradcam(dummy)
+
     def predict_logits(self, gray_images) -> np.ndarray:
         x = to_model_input(gray_images)
-        return np.asarray(self.model(x, training=False)).ravel()
+        return self._forward(x).numpy().ravel()
 
     def predict(self, image, with_gradcam: bool = True) -> dict:
         """image : bytes (fichier) ou tableau 2D uint8 en niveaux de gris."""
-        from .gradcam import compute_gradcam, lung_region_ratio, overlay
+        from .gradcam import lung_region_ratio, overlay
 
         gray = load_image(image) if isinstance(image, (bytes, bytearray)) else np.asarray(image, dtype=np.uint8)
         gray224 = resize_gray(gray)
         x = to_model_input(gray224)
 
         if with_gradcam:
-            cam, logit = compute_gradcam(self.grad_model, x)
+            cam, logit = self._gradcam(x)
         else:
-            cam, logit = None, float(np.asarray(self.model(x, training=False))[0, 0])
+            cam, logit = None, float(self._forward(x).numpy()[0, 0])
 
         prob = float(sigmoid(logit / self.temperature))
         result = {
