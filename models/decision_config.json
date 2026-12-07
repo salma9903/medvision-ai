@@ -1,0 +1,14 @@
+{
+  "model_name": "MobileNetV2 (fine-tuné)",
+  "gradcam_layer": "out_relu",
+  "temperature": 0.99,
+  "threshold": 0.8221202109212745,
+  "uncertainty_margin": 0.1,
+  "target_sensitivity": 0.95,
+  "img_size": 224,
+  "class_names": [
+    "Normal",
+    "Pneumonia"
+  ],
+  "tensorflow_version": "2.22.0"
+}

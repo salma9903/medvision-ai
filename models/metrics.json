@@ -1,0 +1,79 @@
+{
+  "selected_model": "MobileNetV2 (fine-tuné)",
+  "val_auc": {
+    "Baseline CNN": 0.9890507474055032,
+    "MobileNetV2 (gelé)": 0.991907074169285,
+    "MobileNetV2 (fine-tuné)": 0.9962677330286585
+  },
+  "calibration": {
+    "temperature": 0.99,
+    "ece_val_before": 0.01892399454727494,
+    "ece_val_after": 0.02202030974850343,
+    "ece_test": 0.08043411499454434
+  },
+  "validation": {
+    "threshold": 0.8221202109212745,
+    "accuracy": 0.9599236641221374,
+    "sensitivity": 0.9511568123393316,
+    "specificity": 0.9851851851851852,
+    "precision": 0.9946236559139785,
+    "f1": 0.9724047306176085,
+    "roc_auc": 0.9962677330286585,
+    "pr_auc": 0.9987575220012308,
+    "tp": 370,
+    "tn": 133,
+    "fp": 2,
+    "fn": 19
+  },
+  "test_final": {
+    "threshold": 0.8221202109212745,
+    "accuracy": 0.9420289855072463,
+    "sensitivity": 0.9715762273901809,
+    "specificity": 0.8931623931623932,
+    "precision": 0.9376558603491272,
+    "f1": 0.9543147208121827,
+    "roc_auc": 0.9789416727401224,
+    "pr_auc": 0.9873293549458123,
+    "tp": 376,
+    "tn": 209,
+    "fp": 25,
+    "fn": 11,
+    "uncertain_rate": 0.043478260869565216,
+    "accuracy_on_confident": 0.9494949494949495,
+    "ece": 0.08043411499454434
+  },
+  "comparison": [
+    {
+      "modèle": "Baseline CNN",
+      "accuracy": 0.9066,
+      "sensitivity": 0.9328,
+      "specificity": 0.8632,
+      "precision": 0.9186,
+      "f1": 0.9256,
+      "roc_auc": 0.965
+    },
+    {
+      "modèle": "MobileNetV2 (gelé)",
+      "accuracy": 0.8889,
+      "sensitivity": 0.9793,
+      "specificity": 0.7393,
+      "precision": 0.8614,
+      "f1": 0.9166,
+      "roc_auc": 0.9654
+    },
+    {
+      "modèle": "MobileNetV2 (fine-tuné)",
+      "accuracy": 0.9082,
+      "sensitivity": 0.9871,
+      "specificity": 0.7778,
+      "precision": 0.8802,
+      "f1": 0.9306,
+      "roc_auc": 0.9789
+    }
+  ],
+  "shortcut_check": {
+    "mean_lung_ratio": 0.7138867349425951,
+    "share_below_0_6": 0.07666666666666666,
+    "n_images": 300
+  }
+}
